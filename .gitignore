@@ -28,3 +28,8 @@ src/lsb_encoder_terminal.py
 notebooks/*.png
 notebooks/*.txt
 tests/modified_image.png
+
+
+# Secret messages
+tests/secret.txt
+tests/decoded.txt
