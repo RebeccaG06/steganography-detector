@@ -63,7 +63,7 @@ def write_LSB(px, w, h, bintext):
 
 def encode(image_path, message, output_path):
     image = Image.open(image_path).convert("RGB")
-    bmessage = text2bin(message)
+    bmessage = text2bin(message) +"00000000"
     px = image.load()
     w, h = image.size
 

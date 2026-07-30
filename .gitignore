@@ -22,3 +22,9 @@ Thumbs.db
 
 # Gemini generated script
 src/lsb_encoder_terminal.py
+
+
+# Test images and output files
+notebooks/*.png
+notebooks/*.txt
+tests/modified_image.png
