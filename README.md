@@ -17,3 +17,24 @@ and a neural network to detect steganographically altered images.
 
 ## Dependencies
 See `requirements.txt`
+
+## Project Roadmap
+
+### Phase 1 — LSB Steganography
+- [x] LSB text encoder/decoder
+- [ ] Visual attack steganalysis
+- [ ] Statistical steganalysis (Chi-square attack)
+
+### Phase 2 — DCT Steganography  
+- [ ] DCT encoder/decoder
+- [ ] Visual attack steganalysis (plotting the LSB)
+- [ ] Statistical steganalysis
+
+### Phase 3 — Extensions
+- [ ] Image-in-image encoding
+- [ ] Dataset preparation
+- [ ] Neural network classifier
+
+### Phase 4 — Write Up
+- [ ] Technical report
+- [ ] Results and analysis
