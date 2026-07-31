@@ -33,3 +33,5 @@ tests/modified_image.png
 # Secret messages
 tests/secret.txt
 tests/decoded.txt
+tests/ test_image.png
+tests/ modified_image.png
