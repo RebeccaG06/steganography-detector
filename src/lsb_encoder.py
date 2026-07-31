@@ -3,7 +3,7 @@ import os
 import string 
 import argparse
 
-
+# you can probably like the code more concise using | and & logic 
 
 # Unicode character -> intergers -> 8-bit binary with 0 paddings
 def text2bin(text):
@@ -71,7 +71,7 @@ def encode(image_path, message, output_path, message_is_file=False):
     write_LSB(px, w, h, bmessage)
     image.save(output_path)
     print("Image saved to:", os.path.abspath(output_path))  # add this
-    # image.show()
+    image.show()
 
 # decoder
 
@@ -81,7 +81,7 @@ def read_LSB(w, h, px):
     for x in range(w):
         for y in range(h):
             for n in range(3):
-                bin_output += str(px[x,y][n] & 1)
+                bin_output += str(px[x,y][n] & 1) 
     return bin_output 
 
 # binary -> characters 
