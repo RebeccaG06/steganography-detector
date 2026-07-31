@@ -7,10 +7,10 @@
 from PIL import Image
 import numpy as np 
 # modified 
-# image_path = r"C:\steganography\steganography-detector\tests\modified_image.png"
+image_path = r"C:\steganography\steganography-detector\tests\modified_image.png"
 
 # original
-image_path = r"C:\steganography\steganography-detector\tests\test_image.png"
+# image_path = r"C:\steganography\steganography-detector\tests\test_image.png"
 image = Image.open(image_path).convert("RGB")
 
 
@@ -37,28 +37,24 @@ def collect_lsb(px, w, h, n):
     lsb_val = np.zeros(n) # initiate where we'll be storing the lsb
     for x in range(w):
         for y in range(h):
-            for _ in range(3):
-                if _ == 0:
-                    R.append(px[x, y][0] & 1)
-                if _ == 1:
-                    G.append(px[x, y][0] & 1)
-                if _ == 2:
-                    B.append(px[x, y][0] & 1)
+            R.append(px[x, y][0] & 1)
+            G.append(px[x, y][1] & 1)
+            B.append(px[x, y][2] & 1)
     return R, G, B
 
 Rval, Gval, Bval = collect_lsb(px, w, h, n)
 
-bitmap_path = r"C:\steganography\steganography-detector\tests\original_G.png"
+bitmap_path = r"C:\steganography\steganography-detector\tests\modified_G.png"
 
 lsb_map = Image.new("RGB", (w, h), (255, 255, 255) )
 new_px = lsb_map.load()
 
-def update_pixel(new_px, Rval, w, h):
+def update_pixel(new_px, channel_val, w, h):
     # new_px = list(new_px)
     i = 0
     for x in range(w):
         for y in range(h):
-            if Rval[i] == 1:
+            if channel_val[i] == 1:
                 new_px[x,y] = (255, 255, 255)
             else:
                 new_px[x,y] = (0, 0, 0)
