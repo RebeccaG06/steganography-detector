@@ -116,10 +116,10 @@ def decode(image_path, decoded_path):
     saveDecoded(decoded_path, decoded_text)
 
 if __name__ == "__main__":
-    file_path = r"C:\steganography\steganography-detector\tests\secret_text.txt"
-    image_path = r"C:\steganography\steganography-detector\tests\test_image.png"
-    output_path = r"C:\steganography\steganography-detector\tests\modified_image.png"
-    decoded_path = r"C:\steganography\steganography-detector\tests\decoded.txt"
+    file_path = r"C:\steganography\steganography-detector\tests\secret_text.txt" # message to encode
+    image_path = r"C:\steganography\steganography-detector\src\smallTestImg.png" # carrier img
+    output_path = r"C:\steganography\steganography-detector\tests\modified_image_small.png" # modified image
+    decoded_path = r"C:\steganography\steganography-detector\tests\decoded_from_small.txt" # decoded message 
 
     # encode message 
     encode(image_path, 'Hello', output_path)

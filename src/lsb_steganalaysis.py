@@ -7,9 +7,9 @@
 from PIL import Image
 import numpy as np 
 # modified 
-image_path = r"C:\steganography\steganography-detector\tests\modified_image.png"
-
+image_path = r"C:\steganography\steganography-detector\tests\modified_image_small.png"
 # original
+
 # image_path = r"C:\steganography\steganography-detector\tests\test_image.png"
 image = Image.open(image_path).convert("RGB")
 

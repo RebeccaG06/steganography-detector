@@ -30,5 +30,8 @@ tests/unmodified_B.png
 tests/decoded.txt
 tests/secret_text.txt
 tests/redChannelPlot.png
+tests/modified_image_small.png
+tests/decoded_from_small.txt
 notebooks/*.png
 notebooks/*.txt
+src/smallTestImg.png
