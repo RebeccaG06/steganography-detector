@@ -63,4 +63,4 @@ def update_pixel(new_px, channel_val, w, h):
     lsb_map.show()
 
 
-update_pixel(new_px, Gval, w, h)
+update_pixel(new_px, Bval, w, h)

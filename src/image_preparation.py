@@ -1,0 +1,45 @@
+# split image into 8x8 pixel blocks
+# convert RGB to YCbCr
+
+from PIL import Image
+import numpy as np 
+
+image_path = r"C:\steganography\steganography-detector\tests\test_image.png"
+image = Image.open(image_path).convert("YCbCr")
+# image.show()
+
+w, h = image.size
+px = np.array(image) 
+# print('px:', px)
+# print(h, w) # h = 1342 w = 2194
+
+Y, Cb, Cr = image.split()
+
+Cb_array = np.array(Cb)
+Cr_array = np.array(Cr)
+h_original , w_original = Cb_array.shape # save for later when we need to remove 0s after decoding
+
+# padded_Cb = np.pad(Cb_array, ((0, 2),(0,6)), 'constant')
+import math 
+padded_Cb = np.pad(Cb_array, ((0, math.ceil(h/8) * 8-h ),(0,math.ceil(w/8) * 8-w )), 'constant')
+padded_Cr = np.pad(Cr_array, ((0, math.ceil(h/8) * 8-h ),(0,math.ceil(w/8) * 8-w )), 'constant')
+
+# print("padded shape: ", padded_Cb.shape)
+# print((h+2), (w+6))
+# print(Cb_array.size)
+
+# split the image into 8x8 blocks 
+def eightByeight(array, w, h):
+    block = []
+    for width in range(0, w, 8):
+        for height in range(0, h, 8):
+            block.append(array[height:height+8, width:width+8])
+    return block 
+
+Cb_block = eightByeight(Cb_array, w, h)
+Cr_block = eightByeight(Cr_array, w, h)
+
+# make sure everything works!
+# print('Number of Cb blocks', len(Cb_block))
+# print(275 * 168)
+# print(Cb_block[0:1])
