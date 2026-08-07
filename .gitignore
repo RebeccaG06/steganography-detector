@@ -32,6 +32,7 @@ tests/secret_text.txt
 tests/redChannelPlot.png
 tests/modified_image_small.png
 tests/decoded_from_small.txt
+tests/dct_stegno_image.png
 notebooks/*.png
 notebooks/*.txt
 src/smallTestImg.png
