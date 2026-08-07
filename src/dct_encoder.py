@@ -66,7 +66,13 @@ def embed(binMessage, ordered_coefficients):
                 return ordered_coefficients
 
             bit = string[bit_index] 
-            c = block[i] # c = ith coefficient 
+            c = block[i] # c = ith coefficient
+
+            # we need to preserve the sign as it dictates the phase of the frequency component 
+            if c == 0.0: # prevent 0 from wiping out everything
+                sign = 1
+            else:
+                sign = np.sign(c)
 
             # embedding logic
             integer_part = int(abs(c))
@@ -78,7 +84,8 @@ def embed(binMessage, ordered_coefficients):
             else: 
                 new_integer = integer_part - (integer_part % 2) + 1
 
-            block[i] = new_integer + decimal_part
+            block[i] = (new_integer + decimal_part) * sign 
+
             bit_index += 1 # keeping track of our bit 
     return ordered_coefficients
 
@@ -181,4 +188,4 @@ messageAsText = None # 'Spoons is a very good kitty'
 
 outputImgPath = r"C:\steganography\steganography-detector\tests\dct_stegno_image.png"
 
-# dct_encoder(image_path, messageAsText, messageFilePath, outputImgPath, message_is_file=True)
+dct_encoder(image_path, messageAsText, messageFilePath, outputImgPath, message_is_file=True)
