@@ -181,4 +181,4 @@ messageAsText = None # 'Spoons is a very good kitty'
 
 outputImgPath = r"C:\steganography\steganography-detector\tests\dct_stegno_image.png"
 
-dct_encoder(image_path, messageAsText, messageFilePath, outputImgPath, message_is_file=True)
+# dct_encoder(image_path, messageAsText, messageFilePath, outputImgPath, message_is_file=True)
