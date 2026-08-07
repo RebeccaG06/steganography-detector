@@ -22,8 +22,10 @@ def RGB2YCbCr(image_path):
 
     padded_Cb = np.pad(Cb_array, ((0, math.ceil(h/8) * 8-h ),(0,math.ceil(w/8) * 8-w )), 'constant')
     padded_Cr = np.pad(Cr_array, ((0, math.ceil(h/8) * 8-h ),(0,math.ceil(w/8) * 8-w )), 'constant')
+    padded_h = math.ceil(h/8)
+    padded_w = math.ceil(w/8)
 
-    return h_original, w_original, Cb_array, Cr_array, padded_Cb, padded_Cr
+    return h_original, w_original, Cb_array, Cr_array, padded_Cb, padded_Cr, padded_h, padded_w
 
 # print("padded shape: ", padded_Cb.shape)
 # print((h+2), (w+6))
