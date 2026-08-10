@@ -31,6 +31,27 @@ def RGB2YCbCr(image_path):
 # print(Cb_array.size)
 # Y, h_original, w_original, padded_Cb, padded_Cr, padded_h, padded_w = RGB2YCbCr(image_path)
 
+def splitRGB(image_path):
+    image = Image.open(image_path).convert("RGB")
+    w, h = image.size # width, height 
+    px = np.array(image) 
+    # print('px:', px)
+    # print(h, w) # h = 1342 w = 2194
+
+    R, G, B = image.split()
+
+    R_array = np.array(R)
+    B_array = np.array(B)
+    h_original , w_original = R_array.shape # save for later when we need to remove 0s after decoding
+
+    padded_R = np.pad(R_array, ((0, math.ceil(h/8) * 8-h ),(0,math.ceil(w/8) * 8-w )), 'constant')
+    padded_B = np.pad(B_array, ((0, math.ceil(h/8) * 8-h ),(0,math.ceil(w/8) * 8-w )), 'constant')
+    padded_h = math.ceil(h/8)*8
+    padded_w = math.ceil(w/8)*8
+
+    return G, h_original, w_original, padded_R, padded_B, padded_h, padded_w
+
+
 # split the image into 8x8 blocks 
 def eightByeight(array):
     h, w = array.shape  # rows, columns
