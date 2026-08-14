@@ -52,6 +52,7 @@ def text2bin(text):
     bintext = ''
     for char in text:
        bintext += format(ord(char), '08b')
+    bintext += '00000000'
     return bintext
 
 # loop through colour_block and apply dct on each of the 8x8 arrays individually
@@ -202,8 +203,8 @@ image_path = r"C:\steganography\steganography-detector\tests\test_image.png"
 
 messageFilePath = r"C:\steganography\steganography-detector\tests\secret_text.txt"
 
-messageAsText = None #'Spoons is a very good kitty'
+messageAsText ='Spoons is a very good kitty'
 
 outputImgPath = r"C:\steganography\steganography-detector\tests\dct_stegno_image.png"
 
-dct_encoder(image_path, messageAsText, messageFilePath, outputImgPath, message_is_file=True)
+dct_encoder(image_path, messageAsText, messageFilePath, outputImgPath, message_is_file=False)
