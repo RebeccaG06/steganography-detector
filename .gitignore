@@ -36,3 +36,5 @@ tests/dct_stegno_image.png
 notebooks/*.png
 notebooks/*.txt
 src/smallTestImg.png
+tests/dct_stegno_image.png
+tests/dct_decoded.txt
