@@ -6,7 +6,10 @@ import numpy as np
 import math
 
 def RGB2YCbCr(image_path):
-    image = Image.open(image_path).convert("YCbCr")
+    image = Image.open(image_path)
+    if image.mode != "YCbCr":
+        image = image.convert("YCbCr")
+
     w, h = image.size # width, height 
     # h = 1342 w = 2194
 
@@ -24,7 +27,17 @@ def RGB2YCbCr(image_path):
     return padded_Y, Cb, Cr, h_original, w_original, padded_h, padded_w
 
 
+# split the image into 8x8 blocks 
+def eightByeight(array):
+    h, w = array.shape  # rows, columns
 
+    block = []
+    for height in range(0, h, 8):
+        for width in range(0, w, 8):
+            block.append(array[height:height+8, width:width+8])
+    return block 
+
+# we are not using this
 def splitRGB(image_path):
     image = Image.open(image_path).convert("RGB")
     w, h = image.size # width, height 
@@ -44,14 +57,3 @@ def splitRGB(image_path):
     padded_w = math.ceil(w/8)*8
 
     return G, h_original, w_original, padded_R, padded_B, padded_h, padded_w
-
-
-# split the image into 8x8 blocks 
-def eightByeight(array):
-    h, w = array.shape  # rows, columns
-
-    block = []
-    for height in range(0, h, 8):
-        for width in range(0, w, 8):
-            block.append(array[height:height+8, width:width+8])
-    return block 

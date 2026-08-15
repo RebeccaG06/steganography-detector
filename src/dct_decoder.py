@@ -47,11 +47,11 @@ def extract_bits(zigzag_coefficients):
         for i in range(1, len(block)):      
             c = block[i]
 
-            if abs(int(c)) <= 1:            
+            if round(abs(c)) <= 1:            
                 continue
 
             # read LSB — even = 0, odd = 1
-            if abs(int(c)) % 2 == 0:
+            if round(abs(c)) % 2 == 0:
                 bitString += '0'
             else:
                 bitString += '1'
@@ -92,7 +92,7 @@ def dct_decoder(image_path, outputPath):
     dct_Y = [dct2(block) for block in Y_block]  
 
     quant_Y = [quantize(block) for block in dct_Y]
-
+    print(f"[DECODER] Non-zero coefficients: {sum(np.count_nonzero(b) for b in quant_Y)}")
     # ordering the coefficients from low to high frequencies 
     # we get a 2D array 
     zigzag_Y = order_coefficients(quant_Y)
@@ -107,6 +107,9 @@ def dct_decoder(image_path, outputPath):
         print(f" Null terminator found — message fully recovered!")
     else:
         print(f" No null terminator found — message may be incomplete or image has no hidden data")
+
+    print("dct decoder has finished running.")
+    print(f"message is:", decoded_text)
 
     saveDecoded(outputPath, decoded_text)
 

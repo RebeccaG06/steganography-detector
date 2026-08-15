@@ -1,12 +1,3 @@
-# we only change the mid-frequency dct coefficients
-# low frequencies: changes are way too visible
-# high frequencies: coefficients are very small to begin with and will be quantized to 0, so we loose our message
-# we ignore the first 5 and last 10 coefficients 
-
-# think again about whether you want to modify luminance vs chrominance channels
-# quantization!
-
-
 # import block
 import numpy as np
 from PIL import Image
@@ -82,7 +73,6 @@ def inverse_coefficients(colour_block):
         ordered_coefficients.append(ordered)
     return ordered_coefficients
 
-
 def embed(binMessage, ordered_coefficients):
     string = binMessage
     bit_index = 0
@@ -96,12 +86,12 @@ def embed(binMessage, ordered_coefficients):
 
             # - abs() handles large negative coefficients 
             # - <= 1 threshold skips unsafe near-zero coefficients 
-            if abs(int(c)) <= 1:
+            if round(abs(c)) <= 1:
                 continue
 
             bit = string[bit_index]
 
-            integer_part = int(abs(c))
+            integer_part = round(abs(c))
             decimal_part = abs(c) - integer_part
 
             if int(bit) == 0:
@@ -164,6 +154,8 @@ def dct_encoder(image_path, messageAsText, messageFilePath, outputImgPath, messa
     # zigzag
     zigzag_Y = order_coefficients(quant_Y)
 
+    print(f"[ENCODER] Non-zero coefficients: {sum(np.count_nonzero(b) for b in quant_Y)}")
+
     # embed message into the lsb of the mid frequency dct coeffcients
     Y_embedded = check_message_len(binMessage, zigzag_Y)
 
@@ -192,7 +184,6 @@ def dct_encoder(image_path, messageAsText, messageFilePath, outputImgPath, messa
     # merge Y Cb and Cr channels
     merged = Image.merge("YCbCr", (Y_image, Cb, Cr))
     output_image = merged.convert("RGB")
-
     output_image.show()
     output_image.save(outputImgPath)
 
@@ -203,7 +194,7 @@ image_path = r"C:\steganography\steganography-detector\tests\test_image.png"
 
 messageFilePath = r"C:\steganography\steganography-detector\tests\secret_text.txt"
 
-messageAsText ='Spoons is a very good kitty'
+messageAsText ='Spoons is a generous kitty; he has invited all his friends over for dinner!'
 
 outputImgPath = r"C:\steganography\steganography-detector\tests\dct_stegno_image.png"
 
