@@ -15,26 +15,3 @@ env/
 .vscode/
 .DS_Store
 Thumbs.db
-
-# Gemini generated script
-src/lsb_encoder_terminal.py
-
-# Ignore generated outputs but keep test assets
-tests/modified_image.png
-tests/modified_R.png
-tests/modified_G.png
-tests/modified_B.png
-tests/unmodified_R.png
-tests/unmodified_G.png
-tests/unmodified_B.png
-tests/decoded.txt
-tests/secret_text.txt
-tests/redChannelPlot.png
-tests/modified_image_small.png
-tests/decoded_from_small.txt
-tests/dct_stegno_image.png
-notebooks/*.png
-notebooks/*.txt
-src/smallTestImg.png
-tests/dct_stegno_image.png
-tests/dct_decoded.txt
